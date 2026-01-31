@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<title>Why did u click no 😭</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffe0e9, #fff5f9);
+    font-family: 'Comic Sans MS', cursive;
+}
+.card {
+    text-align: center;
+    background: #fff0f6;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+h1 { color: #d6336c; }
+img { width: 200px; margin: 15px 0; }
+button {
+    padding: 12px 25px;
+    border-radius: 20px;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #ff4d6d;
+    color: white;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1 id="sadText"></h1>
+    <img src="IMAGE\bubu-dudu-sseeyall (1).webp" />
+    <br>
+    <button onclick="goBack()">TRY AGAIN 💖</button>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const text = "Why did u click no!? 💔";
+    const words = text.split(" ");
+    const sadText = document.getElementById("sadText");
+
+    let i = 0;
+    function showWords() {
+        if (i < words.length) {
+            sadText.innerHTML += words[i] + " ";
+            i++;
+            setTimeout(showWords, 600);
+        }
+    }
+
+    showWords();
+});
+
+function goBack() {
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

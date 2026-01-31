@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>7 Days of Love 💖</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(135deg, #ffd6e8, #fff0f6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* TENOR FULLSCREEN BACKGROUND */
+.gif-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    opacity: 0.25;
+    pointer-events: none;
+    overflow: hidden;
+}
+.gif-bg iframe {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* PAGES */
+.page {
+    position: absolute;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+    z-index: 2;
+}
+.page.active { opacity: 1; }
+
+h1 { color: #c9184a; font-size: 30px; min-height: 40px; }
+h2 { color: #d6336c; }
+
+img {
+    width: 230px;
+    margin: 20px 0;
+    filter: drop-shadow(0 0 15px pink);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* FLOATING HEARTS */
+.bg-heart {
+    position: absolute;
+    color: rgba(255, 105, 180, 0.25);
+    font-size: 25px;
+    z-index: 1;
+    animation: riseBg 12s linear infinite;
+}
+
+@keyframes riseBg {
+    0% { transform: translateY(0); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(-120vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- TENOR GIF BACKGROUND -->
+<div class="gif-bg">
+  <div class="tenor-gif-embed"
+       data-postid="8571753969934825798"
+       data-share-method="host"
+       data-aspect-ratio="1"
+       data-width="100%">
+    <a href="https://tenor.com/view/puso-heart-pink-heart-gif-8571753969934825798">Puso Heart Sticker</a>
+  </div>
+</div>
+<script async src="https://tenor.com/embed.js"></script>
+
+<!-- PAGES -->
+<div class="page active">
+    <h1 data-text="Phool for my fool 🌹"></h1>
+    <img src="IMAGE\dudu-give-flowers-bubu-gif.webp">
+    <h2>HAPPY ROSE DAY</h2>
+</div>
+
+<div class="page">
+    <h1 data-text="Will you be mine? 💍"></h1>
+    <img src="IMAGE\bubu-dudu-bubu.gif">
+    <h2>HAPPY PROPOSE DAY</h2>
+</div>
+
+<div class="page">
+    <h1 data-text="I ate ur chocolate btw 🍫"></h1>
+    <img src="IMAGE\milk-and-mocha-milk-and-mocha-bear.gif">
+    <h2>HAPPY CHOCOLATE DAY</h2>
+</div>
+
+<div class="page">
+    <h1 data-text="Virtual hug for ya 🤗"></h1>
+    <img src="IMAGE\cute-bears-love.webp">
+    <h2>HAPPY HUG DAY</h2>
+</div>
+
+<div class="page">
+    <h1 data-text="You wear my kisses better than me 💋"></h1>
+    <img src="IMAGE\cute-bears-love.webp">
+    <h2>HAPPY KISS DAY</h2>
+</div>
+
+<div class="page">
+    <h1 data-text="I promise to stay by ur side 🤝"></h1>
+    <img src="IMAGE\tkthao219-bubududu.webp">
+    <h2>HAPPY PROMISE DAY</h2>
+</div>
+
+<div class="page">
+    <h1 data-text="Happy Valentine’s Day ❤️"></h1>
+    <img src="IMAGE\love (1).webp">
+</div>
+
+<script>
+const pages = document.querySelectorAll(".page");
+let current = 0;
+
+// Word typing effect
+function typeWords(element, text) {
+    element.innerHTML = "";
+    const words = text.split(" ");
+    let i = 0;
+    function show() {
+        if (i < words.length) {
+            element.innerHTML += words[i] + " ";
+            i++;
+            setTimeout(show, 350);
+        }
+    }
+    show();
+}
+
+typeWords(pages[current].querySelector("h1"), pages[current].querySelector("h1").dataset.text);
+
+setInterval(() => {
+    pages[current].classList.remove("active");
+    current = (current + 1) % pages.length;
+    const newPage = pages[current];
+    newPage.classList.add("active");
+    typeWords(newPage.querySelector("h1"), newPage.querySelector("h1").dataset.text);
+}, 5000);
+
+// 💖 MASSIVE FLOATING HEART SYSTEM
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "bg-heart";
+
+    // Random heart styles
+    const hearts = ["💖","💗","💓","💞","💕","❤️"];
+    heart.innerHTML = hearts[Math.floor(Math.random()*hearts.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 30 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 6 + 6) + "s";
+    heart.style.opacity = Math.random();
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 13000);
+}, 200); // WAY MORE HEARTS
+</script>
+
+
+</body>
+</html>

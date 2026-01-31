@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<title>7 Days of Love 💘</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffd6e8, #ffeaf4);
+    font-family: 'Comic Sans MS', cursive;
+}
+.card {
+    text-align: center;
+    background: #fff0f6;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+h1 { color: #d6336c; }
+img { width: 180px; }
+
+/* BUTTON STYLE */
+button {
+    padding: 12px 25px;
+    border-radius: 20px;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 10px;
+}
+
+/* ANIMATION START STATE */
+.love-btn {
+    opacity: 0;
+    transform: translateY(30px) scale(0.8);
+    transition: all 0.6s ease;
+}
+
+/* ANIMATION END STATE */
+.love-btn.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+#yesBtn { background: #ff4d6d; color: white; }
+#noBtn { background: #6c757d; color: white; }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1 id="loveText"></h1>
+    <img src="IMAGE\love.webp" />
+    <br>
+
+    <button id="yesBtn" class="love-btn">YES 💖</button>
+    <button id="noBtn" class="love-btn">NO 😭</button>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    // Typing text effect
+    const text = "Ready for 7 days of love? 💕";
+    const words = text.split(" ");
+    const loveText = document.getElementById("loveText");
+
+    let i = 0;
+    function showWords() {
+        if (i < words.length) {
+            loveText.innerHTML += words[i] + " ";
+            i++;
+            setTimeout(showWords, 700);
+        }
+    }
+    showWords();
+
+    // Button animation
+    const buttons = document.querySelectorAll(".love-btn");
+
+    setTimeout(() => buttons[0].classList.add("show"), 1500);
+    setTimeout(() => buttons[1].classList.add("show"), 2200);
+
+    // Navigation
+    document.getElementById("yesBtn").onclick = () => {
+        window.location.href = "yes.html";
+    };
+
+    document.getElementById("noBtn").onclick = () => {
+        window.location.href = "no.html";
+    };
+
+});
+</script>
+
+</body>
+</html>
